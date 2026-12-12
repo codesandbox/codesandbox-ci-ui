@@ -1,9 +1,10 @@
 import React from 'react';
 
 export default class extends React.Component {
-  static async getInitialProps({ req, res }) {
+  static async getInitialProps({ res }) {
+    res.setHeader('Content-Type', 'text/plain');
     res.write(`User-agent: *
-Disallow: `);
+Disallow: /`);
     res.end();
   }
 }
